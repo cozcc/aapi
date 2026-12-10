@@ -1,12 +1,12 @@
 # AAPI 公开事实快照
 
-上次更新：2026-11-12（Asia/Shanghai）
+上次更新：2026-12-10（Asia/Shanghai）
 
 本页是重复发布的公开快照。它从公开目录 JSON 列出模型 id 与系列名称，链到官方价格，并且只在实际测量之后记录客户端延迟。美元金额留在 https://aapi.ai/pricing，不写入本文件。依赖某个 id 之前，请再核对 https://aapi.ai/pricing。
 
-**本次目录拉取：** `GET https://aapi.ai/api/pricing` → HTTP 200 `application/json`，时间 2026-11-12 11:26:11 Asia/Shanghai（UTC 2026-11-12T03:26:11Z）。响应含 `data`（14 个模型 id）与 `vendors`（8 个）。
+**本次目录拉取：** `GET https://aapi.ai/api/pricing` → HTTP 200 `application/json`，时间 2026-12-10 19:47:15 Asia/Shanghai（UTC 2026-12-10T11:47:15Z）。响应含 `data`（16 个模型 id）与 `vendors`（10 个）。
 
-**本次延迟：** 2026-11-12 未重测。最近一次已公布的测量仍是 2026-11-08 19:26:10 CST（Asia/Shanghai），由 Asia/Shanghai box 客户端测得。`glm-5.3-flash`（Zhipu AI 系列）在 `POST https://aapi.ai/v1/chat/completions` 上的非流式总延迟：中位数 2930 ms，p95 3814 ms，丢弃 1 次预热后样本 20，HTTP 错误 0。总延迟是客户端墙上时钟，从请求开始到响应正文接收完毕（`temperature` 0，一条用户消息 `ping`）。这些数字是该日期该协议下的非流式总延迟，不是流式首字节时间。
+**本次延迟：** 2026-12-10 未重测。最近一次已公布的测量仍是 2026-11-08 19:26:10 CST（Asia/Shanghai），由 Asia/Shanghai box 客户端测得。`glm-5.3-flash`（Zhipu AI 系列）在 `POST https://aapi.ai/v1/chat/completions` 上的非流式总延迟：中位数 2930 ms，p95 3814 ms，丢弃 1 次预热后样本 20，HTTP 错误 0。总延迟是客户端墙上时钟，从请求开始到响应正文接收完毕（`temperature` 0，一条用户消息 `ping`）。这些数字是该日期该协议下的非流式总延迟，不是流式首字节时间。
 
 ## 快照可以包含什么
 
@@ -42,36 +42,40 @@
 - 失败次数计入尝试总数，并把错误次数写在延迟旁边。
 - 在备注里写明客户端和地区。单次样本只是一次观察，公布的行使用上面的 20 次测量。
 
-## 公开模型系列（2026-11-12）
+## 公开模型系列（2026-12-10）
 
-来源：`GET https://aapi.ai/api/pricing`（无需账户），时间 2026-11-12 11:26:11 Asia/Shanghai（UTC 2026-11-12T03:26:11Z）。系列 = 按 `vendor_id` 匹配的 `vendors[].name`；无 `vendor_id` 时为 `unknown`。按系列、再按模型 id 排序。**不含价格。**
+来源：`GET https://aapi.ai/api/pricing`（无需账户），时间 2026-12-10 19:47:15 Asia/Shanghai（UTC 2026-12-10T11:47:15Z）。系列 = 按 `vendor_id` 匹配的 `vendors[].name`；无 `vendor_id` 时为 `unknown`。按系列、再按模型 id 排序。**不含价格。**
 
 | 系列 | 模型 id |
 | --- | --- |
-| Alibaba | `qwen3.8-max` |
 | Anthropic | `claude-fable-5-1` |
-| Anthropic | `claude-haiku-5-5` |
+| Anthropic | `claude-fable-5-2` |
 | Anthropic | `claude-opus-4-8` |
 | Anthropic | `claude-opus-5-5` |
+| Anthropic | `claude-sonnet-5-5` |
 | DeepSeek | `deepseek-v4.1-flash` |
 | Moonshot | `kimi-k3` |
+| Moonshot | `kimi-k3.1-pro` |
+| OpenAI | `gpt-5.6-sol` |
 | OpenAI | `gpt-6-astra` |
 | OpenAI | `gpt-6-sol` |
 | OpenAI | `gpt-6.1-sol` |
+| OpenAI | `gpt-image-2.5-flare` |
+| OpenAI | `gpt-image-2.5-sunburst` |
 | Zhipu AI | `glm-5.3` |
-| Zhipu AI | `glm-5.3-flash` |
-| Zhipu AI | `glm-5.3-flashx` |
-| unknown | `kimi-k3.1-pro` |
+| Zhipu AI | `glm-5.4` |
 
-同次 JSON 中的 vendors（id → name）：35 DeepSeek、36 Zhipu AI、38 OpenAI、39 Anthropic、40 xAI、41 字节跳动、42 Alibaba、43 Moonshot。厂商 40（xAI）与厂商 41（字节跳动）本次无对应 `data` 行。`kimi-k3.1-pro` 无 `vendor_id` → 按协议系列为 `unknown`。
+同次 JSON 中的 vendors（id → name）：35 DeepSeek、36 Zhipu AI、38 OpenAI、39 Anthropic、40 xAI、41 字节跳动、42 Alibaba、43 Moonshot、44 Google、45 MiniMax。厂商 40（xAI）、41（字节跳动）、42（Alibaba）、44（Google）、45（MiniMax）本次无对应 `data` 行。
 
-本页 2026-11-08 的快照曾列出 `deepseek-v4-pro`（DeepSeek）与 `grok-4.7`（xAI）。这两个 id 不在 2026-11-12 的列表中。本页不解释这一变化。请再核对 https://aapi.ai/pricing。
+本页 2026-11-12 的快照曾列出 `qwen3.8-max`（Alibaba）、`claude-haiku-5-5`（Anthropic）、`glm-5.3-flash`（Zhipu AI）与 `glm-5.3-flashx`（Zhipu AI）。这四个 id 不在 2026-12-10 的列表中。2026-12-10 的列表新增 `claude-fable-5-2`（Anthropic）、`claude-sonnet-5-5`（Anthropic）、`gpt-5.6-sol`（OpenAI）、`gpt-image-2.5-flare`（OpenAI）、`gpt-image-2.5-sunburst`（OpenAI）与 `glm-5.4`（Zhipu AI）。2026-11-12 时 `kimi-k3.1-pro` 无 `vendor_id`，系列为 `unknown`；本次抓取对应 `vendor_id` 43（Moonshot）。本页不解释这些变化。请再核对 https://aapi.ai/pricing。
+
+本页 2026-11-08 的快照曾列出 `deepseek-v4-pro`（DeepSeek）与 `grok-4.7`（xAI）。这两个 id 不在 2026-12-10 的列表中。本页不解释这一变化。请再核对 https://aapi.ai/pricing。
 
 官方标价：https://aapi.ai/pricing
 
 ## 延迟快照
 
-2026-11-12 没有新的延迟行。下表是 2026-11-08 的测量。
+2026-12-10 没有新的延迟行。下表是 2026-11-08 的测量。`glm-5.3-flash` 不在 2026-12-10 的目录列表中，因此该延迟行是历史记录。
 
 | UTC 日期 | 模型 id | 系列 | 总延迟中位数 | 总延迟 p95 | 样本数 | 地区 | HTTP 错误 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -85,6 +89,6 @@
 - 目录 JSON：https://aapi.ai/api/pricing
 - 价格在哪里读：https://github.com/cozcc/aapi/blob/main/topics/official-prices-and-model-ids.zh-CN.md
 - Chat Completions 地址：https://aapi.ai/v1/chat/completions
-- 2026-11-12 探针：`GET /v1/models` → 401；`GET /api/models` → 401；`GET /api/pricing/public` → 404。本次无鉴权公开目录仅为 `/api/pricing`。
+- 2026-11-12 探针（2026-12-10 未重测）：`GET /v1/models` → 401；`GET /api/models` → 401；`GET /api/pricing/public` → 404。该日无鉴权公开目录仅为 `/api/pricing`。
 
 English: https://github.com/cozcc/aapi/blob/main/topics/primary-facts.md
