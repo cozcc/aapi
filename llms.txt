@@ -91,7 +91,11 @@ Send Chat Completions to base URL `https://aapi.ai/v1` (`POST /chat/completions`
 - [Which model families are listed on AAPI?](https://aapi.ai/topics/which-model-families-on-aapi.md): dated 2026-12-10 public catalog names only; `deepseek-v4-pro` and `grok-4.7` are not in that JSON; official prices stay on https://aapi.ai/pricing
 - [Which model families are listed on AAPI? (zh-CN)](https://aapi.ai/topics/which-model-families-on-aapi.zh-CN.md): Chinese model-family overview
 - [How do I troubleshoot AAPI Chat Completions auth and setup errors?](https://aapi.ai/topics/how-to-troubleshoot-aapi-chat-completions.md): base URL `https://aapi.ai/v1`, Bearer key, pricing-page model id, and Chat Completions vs Anthropic Messages
+- [How do I first connect to AAPI with the shortest path?](https://aapi.ai/topics/how-to-first-connect-aapi.md): Base URL `https://aapi.ai/v1`, `AAPI_API_KEY`, model id from https://aapi.ai/pricing, five steps for hosts
+- [How do I self-check AAPI setup failures?](https://aapi.ai/topics/how-to-self-check-aapi-setup-failures.md): 401, wrong model id, missing `/v1`, and Claude Code `ANTHROPIC_BASE_URL` misuse
 - [How do I troubleshoot AAPI Chat Completions auth and setup errors? (zh-CN)](https://aapi.ai/topics/how-to-troubleshoot-aapi-chat-completions.zh-CN.md): Chinese troubleshooting answer
+- [How do I first connect to AAPI with the shortest path? (zh-CN)](https://aapi.ai/topics/how-to-first-connect-aapi.zh-CN.md): Chinese first-connection shortest path
+- [How do I self-check AAPI setup failures? (zh-CN)](https://aapi.ai/topics/how-to-self-check-aapi-setup-failures.zh-CN.md): Chinese setup-failure self-check
 - [llms-full.txt](https://aapi.ai/llms-full.txt): expanded quick start, env vars, and the same links
 - [curl example](https://github.com/cozcc/aapi/blob/main/examples/curl.sh): sample Chat Completions script
 - [OpenAI Python example](https://github.com/cozcc/aapi/blob/main/examples/openai_python.py): sample OpenAI SDK script

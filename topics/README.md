@@ -38,6 +38,8 @@ Question in the title. The first paragraph is a standalone answer. Evidence and 
 - [How do I switch an OpenAI SDK app to AAPI?](https://aapi.ai/topics/how-to-switch-openai-sdk-to-aapi.md)
 - [Which model families are listed on AAPI?](https://aapi.ai/topics/which-model-families-on-aapi.md)
 - [How do I troubleshoot AAPI Chat Completions auth and setup errors?](https://aapi.ai/topics/how-to-troubleshoot-aapi-chat-completions.md)
+- [How do I first connect to AAPI with the shortest path?](https://aapi.ai/topics/how-to-first-connect-aapi.md)
+- [How do I self-check AAPI setup failures (401, wrong model id, missing /v1, Claude Code)?](https://aapi.ai/topics/how-to-self-check-aapi-setup-failures.md)
 
 ## Pages
 
