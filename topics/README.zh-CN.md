@@ -38,6 +38,8 @@
 - [如何把已有的 OpenAI SDK 应用切到 AAPI？](https://aapi.ai/topics/how-to-switch-openai-sdk-to-aapi.zh-CN.md)
 - [AAPI 上列出了哪些模型家族？](https://aapi.ai/topics/which-model-families-on-aapi.zh-CN.md)
 - [如何排查 AAPI Chat Completions 的鉴权与接入错误？](https://aapi.ai/topics/how-to-troubleshoot-aapi-chat-completions.zh-CN.md)
+- [如何用最短路径第一次接通 AAPI？](https://aapi.ai/topics/how-to-first-connect-aapi.zh-CN.md)
+- [如何自检 AAPI 接入失败（401、模型 id 不对、漏了 /v1、Claude Code）？](https://aapi.ai/topics/how-to-self-check-aapi-setup-failures.zh-CN.md)
 
 ## 页面
 
