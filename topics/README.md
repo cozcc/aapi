@@ -10,7 +10,7 @@ Short pages for people and coding agents. This repository is public docs and exa
 | API key environment variable | `AAPI_API_KEY` |
 | Models and prices | https://aapi.ai/pricing |
 
-Prices are published only on https://aapi.ai/pricing. This repo does not list USD amounts.
+Prices are published only on https://aapi.ai/pricing. This repo does not list prices.
 
 ## Answer pages
 

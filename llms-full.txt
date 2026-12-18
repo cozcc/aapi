@@ -7,7 +7,7 @@ This file expands [llms.txt](https://aapi.ai/llms.txt). It restates the public q
 ## Canonical URLs
 
 - [Homepage](https://aapi.ai): sign up and create a user API key in the console
-- [Pricing](https://aapi.ai/pricing): model ids and official list prices. Copy them from this page. Do not quote USD amounts from git
+- [Pricing](https://aapi.ai/pricing): model ids and official list prices. Copy them from this page. Do not quote prices from git
 - [Docs repository](https://github.com/cozcc/aapi): public docs and examples
 - Base URL: `https://aapi.ai/v1`
 - Chat Completions: `POST https://aapi.ai/v1/chat/completions`

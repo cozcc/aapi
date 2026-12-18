@@ -63,7 +63,7 @@ More snippets: [`examples/`](./examples/).
 
 ## Models & pricing
 
-- Browse live models and **official** USD / 1M prices: https://aapi.ai/pricing
+- Browse live models and **official** list prices: https://aapi.ai/pricing
 - How to read that page (no prices copied into git): [topics/pricing-and-models.md](./topics/pricing-and-models.md)
 
 Model availability can change; always trust the live pricing page over any cached list in git.
