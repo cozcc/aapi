@@ -74,11 +74,12 @@ Example model IDs (verify on the pricing page before use):
 | --- | --- |
 | `claude-fable-5-1` / `claude-fable-5-2` / `claude-opus-4-8` / `claude-opus-5-5` / `claude-sonnet-5-5` | Anthropic |
 | `deepseek-v4.1-flash` | DeepSeek |
+| `gemini-4-carbon` / `gemini-4-hydrogen` / `gemini-4-neon` | Google |
 | `kimi-k3` / `kimi-k3.1-pro` | Moonshot |
 | `gpt-5.6-sol` / `gpt-6-astra` / `gpt-6-sol` / `gpt-6.1-sol` / `gpt-image-2.5-flare` / `gpt-image-2.5-sunburst` | OpenAI |
 | `glm-5.3` / `glm-5.4` | Zhipu AI |
 
-The 2026-11-12 public catalog listed `qwen3.8-max`, `claude-haiku-5-5`, `glm-5.3-flash`, and `glm-5.3-flashx`. Those ids are not in the 2026-12-10 `GET https://aapi.ai/api/pricing` list. `deepseek-v4-pro` and `grok-4.7` were in the 2026-11-08 snapshot and are not in the 2026-12-10 list. This page does not explain those changes. Re-check https://aapi.ai/pricing.
+The 2026-11-12 public catalog listed `qwen3.8-max`, `claude-haiku-5-5`, `glm-5.3-flash`, and `glm-5.3-flashx`. Those ids are not in the 2026-12-18 `GET https://aapi.ai/api/pricing` list. `deepseek-v4-pro` and `grok-4.7` were in the 2026-11-08 snapshot and are not in the 2026-12-18 list. This page does not explain those changes. Re-check https://aapi.ai/pricing.
 
 ---
 

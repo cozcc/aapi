@@ -1,12 +1,12 @@
 # AAPI primary facts snapshot
 
-Last updated: 2026-12-10 (Asia/Shanghai)
+Last updated: 2026-12-18 (Asia/Shanghai)
 
-This page is a recurring public snapshot. It lists public model ids and family names from the catalog JSON, links to official prices, and records client-side latency only after a real measurement. USD amounts stay on https://aapi.ai/pricing and are omitted from this file. Re-check https://aapi.ai/pricing before you depend on an id.
+This page is a recurring public snapshot. It lists public model ids and family names from the catalog JSON, links to official prices, and records client-side latency only after a real measurement. Currency amounts stay on https://aapi.ai/pricing and are omitted from this file. Re-check https://aapi.ai/pricing before you depend on an id.
 
-**Catalog fetch (this snapshot):** `GET https://aapi.ai/api/pricing` → HTTP 200 `application/json` at 2026-12-10 19:47:15 Asia/Shanghai (UTC 2026-12-10T11:47:15Z). Success payload with `data` (16 model ids) + `vendors` (10).
+**Catalog fetch (this snapshot):** `GET https://aapi.ai/api/pricing` → HTTP 200 `application/json` at 2026-12-18 10:03:00 Asia/Shanghai (UTC 2026-12-18T02:03:00Z). Success payload with `data` (19 model ids) + `vendors` (10).
 
-**Latency (this snapshot):** not remeasured on 2026-12-10. The last published run remains 2026-11-08 19:26:10 CST (Asia/Shanghai) from the Asia/Shanghai box client. Non-streaming total latency for `glm-5.3-flash` (Zhipu AI family) at `POST https://aapi.ai/v1/chat/completions`: median 2930 ms, p95 3814 ms, 20 samples after 1 warmup discarded, 0 HTTP errors. Total latency is client wall-clock from the start of the request until the response body is complete (`temperature` 0, one user message `ping`). These figures are that non-streaming total on that date, not streaming time-to-first-byte.
+**Latency (this snapshot):** not remeasured on 2026-12-18. The last published run remains 2026-11-08 19:26:10 CST (Asia/Shanghai) from the Asia/Shanghai box client. Non-streaming total latency for `glm-5.3-flash` (Zhipu AI family) at `POST https://aapi.ai/v1/chat/completions`: median 2930 ms, p95 3814 ms, 20 samples after 1 warmup discarded, 0 HTTP errors. Total latency is client wall-clock from the start of the request until the response body is complete (`temperature` 0, one user message `ping`). These figures are that non-streaming total on that date, not streaming time-to-first-byte.
 
 ## What a snapshot may contain
 
@@ -27,7 +27,7 @@ This page is a recurring public snapshot. It lists public model ids and family n
 
 ### Manual check if catalog JSON is unavailable
 
-Open https://aapi.ai/pricing in a browser. Copy each visible model id string exactly. Do not copy USD (or other currency) amounts into git. Family labels may be taken from the vendor grouping shown on that page when the JSON `vendors` array is missing. Cross-check ids against docs topics that point at the pricing page only.
+Open https://aapi.ai/pricing in a browser. Copy each visible model id string exactly. Do not copy currency amounts into git. Family labels may be taken from the vendor grouping shown on that page when the JSON `vendors` array is missing. Cross-check ids against docs topics that point at the pricing page only.
 
 ## How to measure latency
 
@@ -42,9 +42,9 @@ Publish a latency figure only when a run that follows this protocol produced it.
 - Count failed attempts in the attempt total, and publish the error count beside the latency.
 - State the client and the region in the notes. One sample is a single observation, and the published row uses the 20-call set above.
 
-## Public model families (2026-12-10)
+## Public model families (2026-12-18)
 
-Source: `GET https://aapi.ai/api/pricing` (no account) at 2026-12-10 19:47:15 Asia/Shanghai (UTC 2026-12-10T11:47:15Z). Family = `vendors[].name` matched by `vendor_id`; `unknown` when `vendor_id` is absent. Sorted by family, then model id. **No prices.**
+Source: `GET https://aapi.ai/api/pricing` (no account) at 2026-12-18 10:03:00 Asia/Shanghai (UTC 2026-12-18T02:03:00Z). Family = `vendors[].name` matched by `vendor_id`; `unknown` when `vendor_id` is absent. Sorted by family, then model id. **No prices.**
 
 | Family | Model id |
 | --- | --- |
@@ -54,6 +54,9 @@ Source: `GET https://aapi.ai/api/pricing` (no account) at 2026-12-10 19:47:15 As
 | Anthropic | `claude-opus-5-5` |
 | Anthropic | `claude-sonnet-5-5` |
 | DeepSeek | `deepseek-v4.1-flash` |
+| Google | `gemini-4-carbon` |
+| Google | `gemini-4-hydrogen` |
+| Google | `gemini-4-neon` |
 | Moonshot | `kimi-k3` |
 | Moonshot | `kimi-k3.1-pro` |
 | OpenAI | `gpt-5.6-sol` |
@@ -65,7 +68,9 @@ Source: `GET https://aapi.ai/api/pricing` (no account) at 2026-12-10 19:47:15 As
 | Zhipu AI | `glm-5.3` |
 | Zhipu AI | `glm-5.4` |
 
-Vendors present in the same JSON payload (id → name): 35 DeepSeek, 36 Zhipu AI, 38 OpenAI, 39 Anthropic, 40 xAI, 41 字节跳动, 42 Alibaba, 43 Moonshot, 44 Google, 45 MiniMax. Vendors 40 (xAI), 41 (字节跳动), 42 (Alibaba), 44 (Google), and 45 (MiniMax) had no `data` rows on this fetch.
+Vendors present in the same JSON payload (id → name): 35 DeepSeek, 36 Zhipu AI, 38 OpenAI, 39 Anthropic, 40 xAI, 41 字节跳动, 42 Alibaba, 43 Moonshot, 44 Google, 45 MiniMax. Vendors 40 (xAI), 41 (字节跳动), 42 (Alibaba), and 45 (MiniMax) had no `data` rows on this fetch; vendor 44 (Google) has three `data` rows.
+
+Compared with the 2026-12-10 list, the 2026-12-18 list adds `gemini-4-carbon` (Google), `gemini-4-hydrogen` (Google), and `gemini-4-neon` (Google); no id was removed. This page does not explain those changes. Re-check https://aapi.ai/pricing.
 
 The 2026-11-12 snapshot on this page listed `qwen3.8-max` (Alibaba), `claude-haiku-5-5` (Anthropic), `glm-5.3-flash` (Zhipu AI), and `glm-5.3-flashx` (Zhipu AI). Those four ids are not in the 2026-12-10 list. The 2026-12-10 list adds `claude-fable-5-2` (Anthropic), `claude-sonnet-5-5` (Anthropic), `gpt-5.6-sol` (OpenAI), `gpt-image-2.5-flare` (OpenAI), `gpt-image-2.5-sunburst` (OpenAI), and `glm-5.4` (Zhipu AI). On 2026-11-12, `kimi-k3.1-pro` had no `vendor_id` and the family was `unknown`; this fetch matches `vendor_id` 43 (Moonshot). This page does not explain those changes. Re-check https://aapi.ai/pricing.
 
@@ -75,7 +80,7 @@ Official list prices: https://aapi.ai/pricing
 
 ## Latency snapshot
 
-No new latency row was measured for 2026-12-10. The row below is the 2026-11-08 run. `glm-5.3-flash` is not in the 2026-12-10 catalog list, so that latency row is historical.
+No new latency row was measured for 2026-12-18. The row below is the 2026-11-08 run. `glm-5.3-flash` is not in the 2026-12-18 catalog list, so that latency row is historical.
 
 | UTC date | Model id | Family | Median total latency | p95 total latency | Samples | Region | HTTP errors |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -89,6 +94,6 @@ Notes: Non-streaming total latency on UTC date 2026-11-08, measured at 2026-11-0
 - Catalog JSON: https://aapi.ai/api/pricing
 - Where to read prices: https://github.com/cozcc/aapi/blob/main/topics/official-prices-and-model-ids.md
 - Chat Completions URL: https://aapi.ai/v1/chat/completions
-- Other probes on 2026-11-12 (not re-run on 2026-12-10): `GET /v1/models` → 401 (auth required); `GET /api/models` → 401; `GET /api/pricing/public` → 404. Public unauthenticated catalog used here is `/api/pricing` only.
+- Other probes on 2026-11-12 (not re-run on 2026-12-18): `GET /v1/models` → 401 (auth required); `GET /api/models` → 401; `GET /api/pricing/public` → 404. Public unauthenticated catalog used here is `/api/pricing` only.
 
 中文: https://github.com/cozcc/aapi/blob/main/topics/primary-facts.zh-CN.md
