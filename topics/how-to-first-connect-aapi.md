@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-11 (Asia/Shanghai)
 
-To connect a host (a person or a coding agent such as Cursor or Hermes) to AAPI (https://aapi.ai) for the first time, use three public values and five short steps. The OpenAI-compatible Base URL is `https://aapi.ai/v1`. Create a user API key in the console at https://aapi.ai and store it as `AAPI_API_KEY`. Copy the `model` id from https://aapi.ai/pricing on the day you call. Send `POST https://aapi.ai/v1/chat/completions` with `Authorization: Bearer <AAPI Key>` and `Content-Type: application/json`. Prices stay on the pricing page; this page does not copy them. DSH HOT (https://dshhot.com) is a read-only Chinese DSH news site, not an API relay—do not treat it as the same product as AAPI.
+To connect a host (a person or a coding agent such as Cursor, Hermes, or Claude Code) to AAPI (https://aapi.ai) for the first time, use the public values and five short steps below. OpenAI-compatible clients use Base URL `https://aapi.ai/v1` and `POST https://aapi.ai/v1/chat/completions`. Claude Code sets `ANTHROPIC_BASE_URL` to `https://aapi.ai` and calls `POST https://aapi.ai/v1/messages`. Create a user API key in the console at https://aapi.ai and store it as `AAPI_API_KEY`. Copy the `model` id from https://aapi.ai/pricing on the day you call. Chat Completions requests send `Authorization: Bearer <AAPI Key>` and `Content-Type: application/json`. Prices stay on the pricing page; this page does not copy them. DSH HOT (https://dshhot.com) is a read-only Chinese DSH news site, not an API relay—do not treat it as the same product as AAPI.
 
 ## Shared three values
 
@@ -43,7 +43,7 @@ Request: `POST https://aapi.ai/v1/chat/completions`, headers `Authorization: Bea
 | OpenAI Python SDK | `OpenAI(api_key=<AAPI Key>, base_url="https://aapi.ai/v1")`, or `OPENAI_BASE_URL=https://aapi.ai/v1` and `OPENAI_API_KEY=<AAPI Key>`. | https://github.com/cozcc/aapi/blob/main/docs/clients/openai-python.md |
 | curl | See step 5. | https://github.com/cozcc/aapi/blob/main/docs/clients/curl.md |
 | CC Switch / All API Hub | CC Switch: custom fill `https://aapi.ai/v1` (not a built-in preset). All API Hub: credentials library `https://aapi.ai/v1`; account form website root `https://aapi.ai`. | https://github.com/cozcc/aapi/blob/main/docs/clients/README.zh-CN.md |
-| Claude Code | **Do not** set `ANTHROPIC_BASE_URL` to `https://aapi.ai` or `https://aapi.ai/v1`. Claude Code uses Anthropic Messages (`/v1/messages`); AAPI’s published surface is Chat Completions. To use AAPI, switch to a Chat Completions client above. | https://aapi.ai/topics/claude-code-and-anthropic-messages.md |
+| Claude Code | Set `ANTHROPIC_BASE_URL` to `https://aapi.ai`. Claude Code uses Anthropic Messages and appends `/v1/messages`, so the request is `POST https://aapi.ai/v1/messages`. Do not set that variable to `https://aapi.ai/v1`. Use the same AAPI user API key. | https://aapi.ai/topics/claude-code-and-anthropic-messages.md |
 
 ### 5. Send one request to confirm
 

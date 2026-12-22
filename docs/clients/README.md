@@ -1,6 +1,6 @@
 # Client access cards
 
-Copy-paste setup for OpenAI-compatible clients. One card per client. No secrets.
+Copy-paste setup for OpenAI-compatible clients and Claude Code. One card per client. No secrets.
 
 中文：[README.zh-CN.md](./README.zh-CN.md) · Topic overview: [topics/client-setup.md](../../topics/client-setup.md)
 
@@ -31,6 +31,6 @@ Sample `model` used in [`examples/`](../../examples/): `deepseek-v4.1-flash`. Co
 - [All API Hub](./all-api-hub.md) — credentials library Base URL `https://aapi.ai/v1`; account form uses site root `https://aapi.ai`
 - [curl](./curl.md) — `examples/curl.sh`
 - [OpenAI Python](./openai-python.md) — `examples/openai_python.py`
-- [Claude Code](./claude-code.md) — Anthropic Messages client; this Chat Completions URL is a different protocol
+- [Claude Code](./claude-code.md) — set `ANTHROPIC_BASE_URL` to `https://aapi.ai`; Claude Code appends `/v1/messages`
 
-Chat Completions request shape: [topics/openai-chat-completions.md](../../topics/openai-chat-completions.md).
+Chat Completions request shape: [topics/openai-chat-completions.md](../../topics/openai-chat-completions.md). Anthropic Messages: [docs/clients/claude-code.md](./claude-code.md).

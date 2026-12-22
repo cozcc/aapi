@@ -1,6 +1,6 @@
 # OpenAI-compatible Base URL and Chat Completions
 
-AAPI's published client API is OpenAI Chat Completions on the hosted base URL.
+This page documents AAPI's OpenAI-compatible Chat Completions API on base URL `https://aapi.ai/v1`. Anthropic Messages is a separate path: Claude Code sets `ANTHROPIC_BASE_URL` to `https://aapi.ai` and calls `POST https://aapi.ai/v1/messages`.
 
 中文：[openai-chat-completions.zh-CN.md](./openai-chat-completions.zh-CN.md)
 

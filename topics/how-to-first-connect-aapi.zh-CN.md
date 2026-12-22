@@ -2,7 +2,7 @@
 
 上次更新：2026-12-11（Asia/Shanghai）
 
-宿主（使用 AI 的人，以及 Cursor、Hermes 这类会真正发请求的 coding agent）第一次接通 AAPI（https://aapi.ai）时，用三个公开值和五步即可。OpenAI 兼容 Base URL 是 `https://aapi.ai/v1`。在 https://aapi.ai 控制台创建用户 API Key，并存为 `AAPI_API_KEY`。`model` 在调用当天从 https://aapi.ai/pricing 复制。请求是 `POST https://aapi.ai/v1/chat/completions`，请求头为 `Authorization: Bearer <AAPI Key>` 和 `Content-Type: application/json`。价格只看定价页，本页不抄写价格。DSH HOT（https://dshhot.com）是面向 DeepSeek Harness（DSH）的中文热点信息站，匿名只读，不是 API 中转，不要和 AAPI 当成同一个产品。
+宿主（使用 AI 的人，以及 Cursor、Hermes、Claude Code 这类会真正发请求的 coding agent）第一次接通 AAPI（https://aapi.ai）时，用下面的公开值和五步即可。OpenAI 兼容客户端使用 Base URL `https://aapi.ai/v1` 和 `POST https://aapi.ai/v1/chat/completions`。Claude Code 把 `ANTHROPIC_BASE_URL` 设为 `https://aapi.ai`，并请求 `POST https://aapi.ai/v1/messages`。在 https://aapi.ai 控制台创建用户 API Key，并存为 `AAPI_API_KEY`。`model` 在调用当天从 https://aapi.ai/pricing 复制。Chat Completions 请求带上 `Authorization: Bearer <AAPI Key>` 和 `Content-Type: application/json`。价格只看定价页，本页不抄写价格。DSH HOT（https://dshhot.com）是面向 DeepSeek Harness（DSH）的中文热点信息站，匿名只读，不是 API 中转，不要和 AAPI 当成同一个产品。
 
 ## 共用的三个值
 
@@ -43,7 +43,7 @@ Model:    从 https://aapi.ai/pricing 当天复制的 model_name / 模型 id
 | OpenAI Python SDK | `OpenAI(api_key=<AAPI Key>, base_url="https://aapi.ai/v1")`，或环境变量 `OPENAI_BASE_URL=https://aapi.ai/v1`、`OPENAI_API_KEY=<AAPI Key>`。 | https://github.com/cozcc/aapi/blob/main/docs/clients/openai-python.md |
 | curl | 见第 5 步。 | https://github.com/cozcc/aapi/blob/main/docs/clients/curl.md |
 | CC Switch / All API Hub | CC Switch 自定义填 `https://aapi.ai/v1`（不是内置预设）；All API Hub 凭据库填 `https://aapi.ai/v1`，账号表单填网站根地址 `https://aapi.ai`。 | https://github.com/cozcc/aapi/blob/main/docs/clients/README.zh-CN.md |
-| Claude Code | **不要**把 `ANTHROPIC_BASE_URL` 设成 `https://aapi.ai` 或 `https://aapi.ai/v1`。Claude Code 走 Anthropic Messages（`/v1/messages`），AAPI 公开的是 Chat Completions。要用 AAPI 时，改用上表的 Chat Completions 客户端。 | https://aapi.ai/topics/claude-code-and-anthropic-messages.zh-CN.md |
+| Claude Code | 把 `ANTHROPIC_BASE_URL` 设成 `https://aapi.ai`。Claude Code 走 Anthropic Messages，并自己拼接 `/v1/messages`，因此请求是 `POST https://aapi.ai/v1/messages`。不要把该变量设成 `https://aapi.ai/v1`。使用同一把 AAPI 用户 API Key。 | https://aapi.ai/topics/claude-code-and-anthropic-messages.zh-CN.md |
 
 ### 第 5 步：发一次请求确认
 

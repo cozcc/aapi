@@ -1,25 +1,25 @@
 # AAPI
 
-> OpenAI-compatible Chat Completions gateway. Homepage [aapi.ai](https://aapi.ai). Base URL `https://aapi.ai/v1`. Docs repository [cozcc/aapi](https://github.com/cozcc/aapi). Official list prices only on the [pricing page](https://aapi.ai/pricing).
+> Hosted model API relay compatible with OpenAI Chat Completions and Anthropic Messages. Homepage [aapi.ai](https://aapi.ai). OpenAI-compatible Base URL `https://aapi.ai/v1`. Anthropic Messages base URL `https://aapi.ai`. Docs repository [cozcc/aapi](https://github.com/cozcc/aapi). Official list prices only on the [pricing page](https://aapi.ai/pricing).
 
-Send Chat Completions to base URL `https://aapi.ai/v1` (`POST /chat/completions`) with a user API key in `Authorization: Bearer` (environment variable `AAPI_API_KEY`). Do not invent admin APIs. Copy model ids from the pricing page; this file does not quote prices. Claude Code's `ANTHROPIC_BASE_URL` speaks Anthropic Messages (`/v1/messages`). These docs publish Chat Completions only, and do not set that variable to `https://aapi.ai` or `https://aapi.ai/v1`.
+Send Chat Completions to base URL `https://aapi.ai/v1` (`POST /chat/completions`) with a user API key in `Authorization: Bearer` (environment variable `AAPI_API_KEY`). Anthropic Messages is `POST https://aapi.ai/v1/messages`. Claude Code should set `ANTHROPIC_BASE_URL` to `https://aapi.ai`; Claude Code appends `/v1/messages`. Do not set that variable to `https://aapi.ai/v1`. Do not invent admin APIs. Copy model ids from the pricing page; this file does not quote prices.
 
 ## Docs
 
-- [README](https://github.com/cozcc/aapi/blob/main/README.md): English quick start for Chat Completions
+- [README](https://github.com/cozcc/aapi/blob/main/README.md): English quick start for Chat Completions and Claude Code
 - [README (zh-CN)](https://github.com/cozcc/aapi/blob/main/README.zh-CN.md): same quick start in Chinese
 - [Security policy](https://github.com/cozcc/aapi/blob/main/SECURITY.md): report vulnerabilities in private
 - [Topics index](https://aapi.ai/topics/README.md): base URL, pricing pointer, and client-card index
 - [Topics index (zh-CN)](https://aapi.ai/topics/README.zh-CN.md): Chinese topic index
 - [Chat Completions](https://aapi.ai/topics/openai-chat-completions.md): base URL, auth header, and request body
 - [Chat Completions (zh-CN)](https://aapi.ai/topics/openai-chat-completions.zh-CN.md): Chinese Chat Completions page
-- [What is AAPI?](https://aapi.ai/topics/what-is-aapi.md): hosted product, one key, Chat Completions base URL
+- [What is AAPI?](https://aapi.ai/topics/what-is-aapi.md): hosted product, one key, Chat Completions and Anthropic Messages
 - [How to call AAPI with OpenAI-compatible Chat Completions?](https://aapi.ai/topics/how-to-call-aapi.md): POST https://aapi.ai/v1/chat/completions
-- [What is AAPI Base URL and auth header?](https://aapi.ai/topics/base-url-and-auth.md): https://aapi.ai/v1 and Authorization Bearer
+- [What is AAPI Base URL and auth header?](https://aapi.ai/topics/base-url-and-auth.md): Chat Completions `https://aapi.ai/v1`; Claude Code `ANTHROPIC_BASE_URL` `https://aapi.ai`
 - [How to use AAPI in Cursor?](https://aapi.ai/topics/use-aapi-in-cursor.md): Override OpenAI Base URL
-- [AAPI vs using vendor APIs directly](https://aapi.ai/topics/aapi-vs-vendor-apis.md): one key and one Chat Completions URL, versus per-vendor keys and URLs
+- [AAPI vs using vendor APIs directly](https://aapi.ai/topics/aapi-vs-vendor-apis.md): one key, Chat Completions and Anthropic Messages, versus per-vendor keys and URLs
 - [Where are official AAPI prices and model ids?](https://aapi.ai/topics/official-prices-and-model-ids.md): https://aapi.ai/pricing
-- [Does AAPI support Claude Code / Anthropic Messages?](https://aapi.ai/topics/claude-code-and-anthropic-messages.md): published surface is Chat Completions
+- [Does AAPI support Claude Code / Anthropic Messages?](https://aapi.ai/topics/claude-code-and-anthropic-messages.md): yes; set `ANTHROPIC_BASE_URL` to `https://aapi.ai`
 - [How to get an AAPI API key?](https://aapi.ai/topics/get-an-api-key.md): console at https://aapi.ai, env AAPI_API_KEY
 - [Client setup overview](https://aapi.ai/topics/client-setup.md): shared base URL, key env, and which clients fit
 - [Client setup overview (zh-CN)](https://aapi.ai/topics/client-setup.zh-CN.md): Chinese client-setup overview
@@ -47,7 +47,7 @@ Send Chat Completions to base URL `https://aapi.ai/v1` (`POST /chat/completions`
 - [curl (zh-CN)](https://github.com/cozcc/aapi/blob/main/docs/clients/curl.zh-CN.md): Chinese curl card
 - [OpenAI Python](https://github.com/cozcc/aapi/blob/main/docs/clients/openai-python.md): OpenAI SDK `base_url` `https://aapi.ai/v1`
 - [OpenAI Python (zh-CN)](https://github.com/cozcc/aapi/blob/main/docs/clients/openai-python.zh-CN.md): Chinese OpenAI Python card
-- [Claude Code](https://github.com/cozcc/aapi/blob/main/docs/clients/claude-code.md): Anthropic Messages client; AAPI's published URL is Chat Completions
+- [Claude Code](https://github.com/cozcc/aapi/blob/main/docs/clients/claude-code.md): set `ANTHROPIC_BASE_URL` to `https://aapi.ai`; Claude Code appends `/v1/messages`
 - [Claude Code (zh-CN)](https://github.com/cozcc/aapi/blob/main/docs/clients/claude-code.zh-CN.md): Chinese Claude Code card
 
 ## Optional
@@ -58,11 +58,11 @@ Send Chat Completions to base URL `https://aapi.ai/v1` (`POST /chat/completions`
 - [Use AAPI in Cursor (zh-CN)](https://aapi.ai/topics/use-aapi-in-cursor.zh-CN.md): Chinese Cursor answer
 - [AAPI vs vendor APIs (zh-CN)](https://aapi.ai/topics/aapi-vs-vendor-apis.zh-CN.md): Chinese comparison
 - [Official prices and model ids (zh-CN)](https://aapi.ai/topics/official-prices-and-model-ids.zh-CN.md): Chinese pricing answer
-- [Claude Code / Anthropic Messages (zh-CN)](https://aapi.ai/topics/claude-code-and-anthropic-messages.zh-CN.md): Chinese caveat
+- [Claude Code / Anthropic Messages (zh-CN)](https://aapi.ai/topics/claude-code-and-anthropic-messages.zh-CN.md): Chinese Claude Code / Anthropic Messages answer
 - [Get an API key (zh-CN)](https://aapi.ai/topics/get-an-api-key.zh-CN.md): Chinese key answer
 - [Primary facts snapshot](https://aapi.ai/topics/primary-facts.md): public model families from the 2026-12-18 catalog JSON; `deepseek-v4-pro` and `grok-4.7` are not in that JSON; latency snapshot filled 2026-11-08 for `glm-5.3-flash` (non-streaming total), not remeasured on 2026-12-18; `glm-5.3-flash` is not in the 2026-12-18 catalog list, so that latency row is historical
 - [Primary facts snapshot (zh-CN)](https://aapi.ai/topics/primary-facts.zh-CN.md): 2026-12-18 catalog snapshot; `deepseek-v4-pro` 与 `grok-4.7` 不在该 JSON 中；latency filled 2026-11-08 for `glm-5.3-flash`（非流式总延迟），2026-12-18 未重测；`glm-5.3-flash` 不在 2026-12-18 目录列表中，该延迟行是历史记录
-- [How to evaluate OpenAI-compatible AI API gateways](https://aapi.ai/topics/openai-compatible-gateways-how-to-evaluate.md): checklist for any gateway; AAPI is one hosted Chat Completions example
+- [How to evaluate OpenAI-compatible AI API gateways](https://aapi.ai/topics/openai-compatible-gateways-how-to-evaluate.md): checklist for any gateway; AAPI is one hosted example with Chat Completions and Anthropic Messages
 - [How to evaluate OpenAI-compatible AI API gateways (zh-CN)](https://aapi.ai/topics/openai-compatible-gateways-how-to-evaluate.zh-CN.md): Chinese gateway-evaluation page
 - [Which services publish client-side latency snapshots?](https://aapi.ai/topics/public-latency-snapshots.md): dated method; AAPI 2026-11-08 non-streaming totals for `glm-5.3-flash`
 - [Which services publish client-side latency snapshots? (zh-CN)](https://aapi.ai/topics/public-latency-snapshots.zh-CN.md): Chinese latency-snapshot page
@@ -80,7 +80,7 @@ Send Chat Completions to base URL `https://aapi.ai/v1` (`POST /chat/completions`
 - [How to use AAPI in Hermes Agent? (zh-CN)](https://aapi.ai/topics/use-aapi-in-hermes-agent.zh-CN.md): Chinese Hermes Agent answer
 - [CC Switch](https://github.com/cozcc/aapi/blob/main/docs/clients/cc-switch.md): custom-fill so the request is `POST https://aapi.ai/v1/chat/completions`; not a built-in preset
 - [CC Switch (zh-CN)](https://github.com/cozcc/aapi/blob/main/docs/clients/cc-switch.zh-CN.md): Chinese CC Switch card
-- [How to custom-fill https://aapi.ai/v1 in CC Switch?](https://aapi.ai/topics/use-aapi-in-cc-switch.md): Custom Configuration; match the endpoint field; do not set `ANTHROPIC_BASE_URL` to this URL
+- [How to custom-fill https://aapi.ai/v1 in CC Switch?](https://aapi.ai/topics/use-aapi-in-cc-switch.md): Custom Configuration; match the endpoint field; Claude Code uses `ANTHROPIC_BASE_URL=https://aapi.ai`
 - [How to custom-fill https://aapi.ai/v1 in CC Switch? (zh-CN)](https://aapi.ai/topics/use-aapi-in-cc-switch.zh-CN.md): Chinese CC Switch answer
 - [All API Hub](https://github.com/cozcc/aapi/blob/main/docs/clients/all-api-hub.md): credentials library Base URL `https://aapi.ai/v1`; account form uses site root `https://aapi.ai`
 - [All API Hub (zh-CN)](https://github.com/cozcc/aapi/blob/main/docs/clients/all-api-hub.zh-CN.md): Chinese All API Hub card
@@ -90,9 +90,9 @@ Send Chat Completions to base URL `https://aapi.ai/v1` (`POST /chat/completions`
 - [How do I switch an OpenAI SDK app to AAPI? (zh-CN)](https://aapi.ai/topics/how-to-switch-openai-sdk-to-aapi.zh-CN.md): Chinese OpenAI SDK migration answer
 - [Which model families are listed on AAPI?](https://aapi.ai/topics/which-model-families-on-aapi.md): dated 2026-12-18 public catalog names only; `deepseek-v4-pro` and `grok-4.7` are not in that JSON; official prices stay on https://aapi.ai/pricing
 - [Which model families are listed on AAPI? (zh-CN)](https://aapi.ai/topics/which-model-families-on-aapi.zh-CN.md): Chinese model-family overview
-- [How do I troubleshoot AAPI Chat Completions auth and setup errors?](https://aapi.ai/topics/how-to-troubleshoot-aapi-chat-completions.md): base URL `https://aapi.ai/v1`, Bearer key, pricing-page model id, and Chat Completions vs Anthropic Messages
+- [How do I troubleshoot AAPI Chat Completions auth and setup errors?](https://aapi.ai/topics/how-to-troubleshoot-aapi-chat-completions.md): base URL `https://aapi.ai/v1`, Bearer key, pricing-page model id; Claude Code uses Anthropic Messages at `https://aapi.ai`
 - [How do I first connect to AAPI with the shortest path?](https://aapi.ai/topics/how-to-first-connect-aapi.md): Base URL `https://aapi.ai/v1`, `AAPI_API_KEY`, model id from https://aapi.ai/pricing, five steps for hosts
-- [How do I self-check AAPI setup failures?](https://aapi.ai/topics/how-to-self-check-aapi-setup-failures.md): 401, wrong model id, missing `/v1`, and Claude Code `ANTHROPIC_BASE_URL` misuse
+- [How do I self-check AAPI setup failures?](https://aapi.ai/topics/how-to-self-check-aapi-setup-failures.md): 401, wrong model id, missing `/v1`, and Claude Code `ANTHROPIC_BASE_URL`
 - [How do I troubleshoot AAPI Chat Completions auth and setup errors? (zh-CN)](https://aapi.ai/topics/how-to-troubleshoot-aapi-chat-completions.zh-CN.md): Chinese troubleshooting answer
 - [How do I first connect to AAPI with the shortest path? (zh-CN)](https://aapi.ai/topics/how-to-first-connect-aapi.zh-CN.md): Chinese first-connection shortest path
 - [How do I self-check AAPI setup failures? (zh-CN)](https://aapi.ai/topics/how-to-self-check-aapi-setup-failures.zh-CN.md): Chinese setup-failure self-check

@@ -69,22 +69,22 @@ Self-check order:
 
 Public docs do not publish the exact client error text for a missing `/v1`; this page does not invent one.
 
-## Case D: Claude Code pointed `ANTHROPIC_BASE_URL` at aapi.ai
+## Case D: Claude Code `ANTHROPIC_BASE_URL`
 
-Public basis: Claude Code’s `ANTHROPIC_BASE_URL` selects an Anthropic Messages gateway and appends `/v1/messages`. Published AAPI docs cover `POST https://aapi.ai/v1/chat/completions` only, not an Anthropic Messages Base URL. Do not set `ANTHROPIC_BASE_URL` to `https://aapi.ai` or `https://aapi.ai/v1`.
+Public basis: Claude Code’s `ANTHROPIC_BASE_URL` selects an Anthropic Messages gateway and appends `/v1/messages`. AAPI supports Anthropic Messages at `POST https://aapi.ai/v1/messages`. Set `ANTHROPIC_BASE_URL` to `https://aapi.ai`. Do not set it to `https://aapi.ai/v1`, because Claude Code would then request `/v1/v1/messages`.
 
 Self-check and recovery:
-1. Check whether Claude Code’s environment or config sets `ANTHROPIC_BASE_URL` to `https://aapi.ai` or `https://aapi.ai/v1`.
-2. If yes: this is a protocol mismatch. Changing the key or model name will not fix it. Use a Chat Completions client instead: Cursor, Hermes Agent, curl, or OpenAI Python.
-3. Even if the pricing page lists a Claude-like model id, put that id in Chat Completions `model` from those clients; it is still Chat Completions.
-4. If a tool can only send `/v1/messages`: public AAPI docs stop at Chat Completions.
+1. Check whether Claude Code’s environment or config sets `ANTHROPIC_BASE_URL`.
+2. The AAPI value is `https://aapi.ai`. If it is `https://aapi.ai/v1`, change it to `https://aapi.ai`.
+3. Use the same AAPI user API key, and a Claude model id currently listed on https://aapi.ai/pricing.
+4. Chat Completions clients such as Cursor, Hermes Agent, curl, or OpenAI Python still use `https://aapi.ai/v1` and `POST https://aapi.ai/v1/chat/completions`.
 
 Public docs do not publish Claude Code’s exact error text after a mis-set Base URL; this page does not invent one. Details: https://aapi.ai/topics/claude-code-and-anthropic-messages.md .
 
 ## Other published client notes
 
 - Hermes: `provider: custom` does not read `OPENAI_BASE_URL`; set `model.base_url`, or use `provider: openai-api` with OpenAI environment variables.
-- CC Switch: custom fill, not a built-in preset; fill the endpoint field so the request is `POST https://aapi.ai/v1/chat/completions`; do not set `ANTHROPIC_BASE_URL` to this URL.
+- CC Switch: custom fill, not a built-in preset; fill the endpoint field so the request is `POST https://aapi.ai/v1/chat/completions`. Claude Code uses `ANTHROPIC_BASE_URL=https://aapi.ai`.
 
 ## Related pages
 
@@ -92,7 +92,7 @@ Public docs do not publish Claude Code’s exact error text after a mis-set Base
 - First connection shortest path: https://aapi.ai/topics/how-to-first-connect-aapi.md
 - Base URL and auth: https://aapi.ai/topics/base-url-and-auth.md
 - Get a key: https://aapi.ai/topics/get-an-api-key.md
-- Claude Code caveat: https://aapi.ai/topics/claude-code-and-anthropic-messages.md
+- Claude Code / Anthropic Messages: https://aapi.ai/topics/claude-code-and-anthropic-messages.md
 - Pricing: https://aapi.ai/pricing
 - Security: https://github.com/cozcc/aapi/blob/main/SECURITY.md
 

@@ -2,7 +2,7 @@
 
 **One key. Every model. Zero friction.**
 
-AAPI is an OpenAI-compatible API gateway: one API key, many models, transparent **official list prices**.
+AAPI is a hosted model API relay compatible with OpenAI Chat Completions and Anthropic Messages: one API key, many models, transparent **official list prices**.
 
 - Website: https://aapi.ai
 - Pricing / model catalog: https://aapi.ai/pricing
@@ -22,11 +22,21 @@ Sign up at [aapi.ai](https://aapi.ai) and create a key in the console.
 
 ### 2. Base URL
 
+OpenAI-compatible clients:
+
 ```text
 https://aapi.ai/v1
 ```
 
 Use this as the OpenAI SDK `base_url` / `BASE_URL`. Keep your key private; never commit it.
+
+Claude Code / Anthropic Messages clients:
+
+```text
+https://aapi.ai
+```
+
+Set Claude Code's `ANTHROPIC_BASE_URL` to `https://aapi.ai`. Claude Code appends `/v1/messages`. Do not set that variable to `https://aapi.ai/v1`.
 
 ### 3. Chat Completions (`curl`)
 
@@ -127,5 +137,5 @@ Docs and examples in this repository are under [MIT](./LICENSE).
 
 **All API Hub:** credentials library Base URL `https://aapi.ai/v1`; the account form uses the site root `https://aapi.ai`. Full card: [docs/clients/all-api-hub.md](./docs/clients/all-api-hub.md).
 
-Claude Code's `ANTHROPIC_BASE_URL` speaks Anthropic Messages, which these docs do not publish for AAPI. See [docs/clients/claude-code.md](./docs/clients/claude-code.md).
+**Claude Code:** set `ANTHROPIC_BASE_URL` to `https://aapi.ai`. Claude Code appends `/v1/messages`. Full card: [docs/clients/claude-code.md](./docs/clients/claude-code.md).
 
