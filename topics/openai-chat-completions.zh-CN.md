@@ -1,6 +1,6 @@
 # OpenAI 兼容 Base URL 与 Chat Completions
 
-AAPI 对外公布的客户端接口是托管 Base URL 上的 OpenAI Chat Completions。
+本页说明 AAPI 在 Base URL `https://aapi.ai/v1` 上的 OpenAI 兼容 Chat Completions。Anthropic Messages 是另一条路径：Claude Code 把 `ANTHROPIC_BASE_URL` 设为 `https://aapi.ai`，并请求 `POST https://aapi.ai/v1/messages`。
 
 English: [openai-chat-completions.md](./openai-chat-completions.md)
 

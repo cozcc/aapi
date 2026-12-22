@@ -4,7 +4,7 @@
 
 向 AAPI（https://aapi.ai）发 Chat Completions 失败时，先核对三个公开值。Base URL 必须是 `https://aapi.ai/v1`。请求头必须是 `Authorization: Bearer` 加上你的 AAPI 用户 API Key（环境变量 `AAPI_API_KEY`）。JSON 里的 `model` 必须是 https://aapi.ai/pricing 上仍然列出的 id。同时发送 `Content-Type: application/json`。Base URL 要保留 `/v1`，不要把 `/chat/completions` 写进 Base URL，OpenAI 兼容客户端会自己拼接路径。文档中的请求是 `POST https://aapi.ai/v1/chat/completions`。用同一把密钥和同一个模型 id 对这个 URL 发一次 curl，可以先确认这三项是否成立，再去调 SDK、Cursor 或 Hermes 的表单。本页不抄写价格，也不编造公开文档里没有写明的错误 JSON，更不记录管理接口或未发布的端点。
 
-请在 https://aapi.ai 控制台创建密钥，并存为 `AAPI_API_KEY`。模板见 https://github.com/cozcc/aapi/blob/main/.env.example （`sk-replace-me` 是占位符）。如果程序读取的是 OpenAI SDK 的变量名，把 `OPENAI_API_KEY` 设成同一把 AAPI 密钥，并设置 `OPENAI_BASE_URL=https://aapi.ai/v1`。git、README 表或旧问答页里缓存的模型 id 可能和定价页不一致，以定价页为准。2026-11-08，未带密钥的 `GET https://aapi.ai/v1/models` 返回 401（需要鉴权），`GET https://aapi.ai/api/models` 同样是 401；快照使用的公开、无需登录目录是 `GET https://aapi.ai/api/pricing`（见 https://aapi.ai/topics/primary-facts.zh-CN.md ）。如果把 Claude Code 的 `ANTHROPIC_BASE_URL` 设成 `https://aapi.ai` 或 `https://aapi.ai/v1`，这些文档并没有发布这条路径：Claude Code 会自己拼接 `/v1/messages`，那是 Anthropic Messages，不是 Chat Completions。请改用 Chat Completions 客户端：https://aapi.ai/topics/claude-code-and-anthropic-messages.zh-CN.md 。在 Hermes Agent 里，`provider: custom` 并不读取 `OPENAI_BASE_URL`；应设置 `model.base_url` 为 `https://aapi.ai/v1`，或改用 `openai-api` provider 并设置 OpenAI 环境变量：https://aapi.ai/topics/use-aapi-in-hermes-agent.zh-CN.md 。如果密钥已经出现在聊天、截图或提交记录里，请轮换：https://github.com/cozcc/aapi/blob/main/SECURITY.md 。
+请在 https://aapi.ai 控制台创建密钥，并存为 `AAPI_API_KEY`。模板见 https://github.com/cozcc/aapi/blob/main/.env.example （`sk-replace-me` 是占位符）。如果程序读取的是 OpenAI SDK 的变量名，把 `OPENAI_API_KEY` 设成同一把 AAPI 密钥，并设置 `OPENAI_BASE_URL=https://aapi.ai/v1`。git、README 表或旧问答页里缓存的模型 id 可能和定价页不一致，以定价页为准。2026-11-08，未带密钥的 `GET https://aapi.ai/v1/models` 返回 401（需要鉴权），`GET https://aapi.ai/api/models` 同样是 401；快照使用的公开、无需登录目录是 `GET https://aapi.ai/api/pricing`（见 https://aapi.ai/topics/primary-facts.zh-CN.md ）。如果使用 Claude Code，把 `ANTHROPIC_BASE_URL` 设成 `https://aapi.ai`。Claude Code 会自己拼接 `/v1/messages`，那是 Anthropic Messages，不是 Chat Completions。不要把该变量设成 `https://aapi.ai/v1`。说明：https://aapi.ai/topics/claude-code-and-anthropic-messages.zh-CN.md 。在 Hermes Agent 里，`provider: custom` 并不读取 `OPENAI_BASE_URL`；应设置 `model.base_url` 为 `https://aapi.ai/v1`，或改用 `openai-api` provider 并设置 OpenAI 环境变量：https://aapi.ai/topics/use-aapi-in-hermes-agent.zh-CN.md 。如果密钥已经出现在聊天、截图或提交记录里，请轮换：https://github.com/cozcc/aapi/blob/main/SECURITY.md 。
 
 ## 先用 curl 核对三项
 
@@ -41,7 +41,7 @@ curl https://aapi.ai/v1/chat/completions \
 
 ## 协议不一致
 
-Claude Code 的 `ANTHROPIC_BASE_URL` 用于 Anthropic Messages（`/v1/messages`）。这些文档已发布的 AAPI 接口面是 Chat Completions。不要根据这些页面把该变量设成 `https://aapi.ai` 或 `https://aapi.ai/v1`：https://aapi.ai/topics/claude-code-and-anthropic-messages.zh-CN.md 。
+Claude Code 的 `ANTHROPIC_BASE_URL` 用于 Anthropic Messages（`/v1/messages`）。把它设成 `https://aapi.ai`。不要把它设成 Chat Completions 的 Base URL `https://aapi.ai/v1`：https://aapi.ai/topics/claude-code-and-anthropic-messages.zh-CN.md 。
 
 ## 按客户端核对
 

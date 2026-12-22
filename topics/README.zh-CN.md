@@ -5,8 +5,11 @@
 | | |
 | --- | --- |
 | 产品 | https://aapi.ai |
-| Base URL | `https://aapi.ai/v1` |
+| OpenAI 兼容 Base URL | `https://aapi.ai/v1` |
 | Chat Completions | `POST https://aapi.ai/v1/chat/completions` |
+| Anthropic Messages Base URL | `https://aapi.ai` |
+| Anthropic Messages | `POST https://aapi.ai/v1/messages` |
+| Claude Code | `ANTHROPIC_BASE_URL=https://aapi.ai` |
 | API Key 环境变量 | `AAPI_API_KEY` |
 | 模型与价格 | https://aapi.ai/pricing |
 

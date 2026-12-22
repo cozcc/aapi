@@ -2,7 +2,7 @@
 
 **一把 Key，多模型，少折腾。**
 
-AAPI 是 OpenAI 兼容的 API 网关：一个密钥接入多种模型，对外展示**官方标价**。
+AAPI 是兼容 OpenAI Chat Completions 与 Anthropic Messages 的托管大模型 API 中转：一个密钥接入多种模型，对外展示**官方标价**。
 
 - 官网：https://aapi.ai
 - 模型与定价：https://aapi.ai/pricing
@@ -22,11 +22,21 @@ AAPI 是 OpenAI 兼容的 API 网关：一个密钥接入多种模型，对外�
 
 ### 2. Base URL
 
+OpenAI 兼容客户端：
+
 ```text
 https://aapi.ai/v1
 ```
 
 把它填进 OpenAI SDK 的 `base_url` / `BASE_URL`。密钥请自行保管，不要提交到 Git。
+
+Claude Code / Anthropic Messages 客户端：
+
+```text
+https://aapi.ai
+```
+
+把 Claude Code 的 `ANTHROPIC_BASE_URL` 设为 `https://aapi.ai`。Claude Code 会自己拼接 `/v1/messages`。不要把该变量设成 `https://aapi.ai/v1`。
 
 ### 3. Chat Completions（`curl`）
 
@@ -88,5 +98,5 @@ Base URL：`https://aapi.ai/v1`；Key 用 AAPI 密钥；模型名以 https://aap
 - Cursor：[docs/clients/cursor.zh-CN.md](./docs/clients/cursor.zh-CN.md)
 - CC Switch 自定义填写：[docs/clients/cc-switch.zh-CN.md](./docs/clients/cc-switch.zh-CN.md)
 - All API Hub 自定义填写：[docs/clients/all-api-hub.zh-CN.md](./docs/clients/all-api-hub.zh-CN.md)
-- Claude Code 的 `ANTHROPIC_BASE_URL` 走 Anthropic Messages，本仓库没有为 AAPI 公布该协议。见 [docs/clients/claude-code.zh-CN.md](./docs/clients/claude-code.zh-CN.md)。
+- Claude Code：把 `ANTHROPIC_BASE_URL` 设为 `https://aapi.ai`。Claude Code 会自己拼接 `/v1/messages`。见 [docs/clients/claude-code.zh-CN.md](./docs/clients/claude-code.zh-CN.md)。
 - 全部卡片：[docs/clients/README.zh-CN.md](./docs/clients/README.zh-CN.md)

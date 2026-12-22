@@ -5,8 +5,11 @@ Short pages for people and coding agents. This repository is public docs and exa
 | | |
 | --- | --- |
 | Product | https://aapi.ai |
-| Base URL | `https://aapi.ai/v1` |
+| OpenAI-compatible Base URL | `https://aapi.ai/v1` |
 | Chat Completions | `POST https://aapi.ai/v1/chat/completions` |
+| Anthropic Messages base URL | `https://aapi.ai` |
+| Anthropic Messages | `POST https://aapi.ai/v1/messages` |
+| Claude Code | `ANTHROPIC_BASE_URL=https://aapi.ai` |
 | API key environment variable | `AAPI_API_KEY` |
 | Models and prices | https://aapi.ai/pricing |
 

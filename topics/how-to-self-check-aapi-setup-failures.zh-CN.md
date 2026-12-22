@@ -69,22 +69,22 @@ curl https://aapi.ai/v1/chat/completions \
 
 漏 `/v1` 时客户端会显示什么错误：公开文档未写明，本页不编。
 
-## 情形 D：Claude Code 把 `ANTHROPIC_BASE_URL` 指到 aapi.ai
+## 情形 D：Claude Code 的 `ANTHROPIC_BASE_URL`
 
-公开依据：Claude Code 用 `ANTHROPIC_BASE_URL` 选网关时走 Anthropic Messages，Claude Code 会自己拼接 `/v1/messages`；AAPI 公开文档只公布 `POST https://aapi.ai/v1/chat/completions`，没有公布 Anthropic Messages 的 Base URL。所以公开文档不把 `ANTHROPIC_BASE_URL` 设成 `https://aapi.ai` 或 `https://aapi.ai/v1`。
+公开依据：Claude Code 用 `ANTHROPIC_BASE_URL` 选网关时走 Anthropic Messages，Claude Code 会自己拼接 `/v1/messages`。AAPI 在 `POST https://aapi.ai/v1/messages` 提供 Anthropic Messages。把 `ANTHROPIC_BASE_URL` 设成 `https://aapi.ai`。不要设成 `https://aapi.ai/v1`，否则 Claude Code 会请求 `/v1/v1/messages`。
 
 自检与回流：
-1. 检查 Claude Code 的环境或配置里是否设置了 `ANTHROPIC_BASE_URL`，且值指向 `https://aapi.ai` 或 `https://aapi.ai/v1`。
-2. 如果是：这是协议不一致，不是改 Key 或改模型名能解决的。公开文档给出的可行路径是改用 Chat Completions 客户端：Cursor、Hermes Agent、curl、OpenAI Python。
-3. 定价页上即使有名字像 Claude 的模型 id，也只能放进 Chat Completions 的 `model` 字段，从上面这些客户端调用；这仍然是 Chat Completions。
-4. 如果工具只能发 `/v1/messages`：公开 AAPI 文档的说明止于 Chat Completions。
+1. 检查 Claude Code 的环境或配置里是否设置了 `ANTHROPIC_BASE_URL`。
+2. AAPI 的值是 `https://aapi.ai`。如果当前是 `https://aapi.ai/v1`，改成 `https://aapi.ai`。
+3. 使用同一把 AAPI 用户 API Key，以及 https://aapi.ai/pricing 当前列出的 Claude 模型 id。
+4. Cursor、Hermes Agent、curl、OpenAI Python 这些 Chat Completions 客户端仍然使用 `https://aapi.ai/v1` 和 `POST https://aapi.ai/v1/chat/completions`。
 
 误设后 Claude Code 具体报什么错：公开文档未写明，本页不编。说明：https://aapi.ai/topics/claude-code-and-anthropic-messages.zh-CN.md 。
 
 ## 其他公开写明的客户端注意
 
 - Hermes：`provider: custom` 不读取 `OPENAI_BASE_URL`；要么设 `model.base_url`，要么改用 `provider: openai-api` 加 OpenAI 环境变量。
-- CC Switch：自定义填写，不是内置预设；按端点栏用法填，使请求为 `POST https://aapi.ai/v1/chat/completions`；不要把 `ANTHROPIC_BASE_URL` 设成这个地址。
+- CC Switch：自定义填写，不是内置预设；按端点栏用法填，使请求为 `POST https://aapi.ai/v1/chat/completions`。Claude Code 使用 `ANTHROPIC_BASE_URL=https://aapi.ai`。
 
 ## 相关页
 

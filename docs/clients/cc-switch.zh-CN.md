@@ -27,7 +27,7 @@ AAPI 不是 CC Switch 的内置预设（2026-11-12 对照贡献指南和添加�
 - 若该栏是 OpenAI SDK 风格的 Base URL，客户端只会再拼 `/chat/completions`，则填 `https://aapi.ai/v1`。保留 `/v1`。不要在栏里加上 `/chat/completions`。
 - 若该栏是前缀，CC Switch 会再拼 `/v1/chat/completions`，则填 `https://aapi.ai`（不要再写末尾的 `/v1`）。在这种前缀模式下填 `https://aapi.ai/v1`，请求会变成 `/v1/v1/chat/completions`。
 - 添加供应商说明里，默认前缀的例子是 `https://api.example.com`，实际请求为 `https://api.example.com/v1/chat/completions`。同一份说明里，Codex 的 `config.toml` 例子则是已经以 `/v1` 结尾的 Base URL。按你正在编辑的那一栏来填，不要把同一种写法套到每一个应用上。
-- 不要打开 **Full URL**（完整 URL）模式。那种模式用于非标准完整路径，而且要开本地路由。AAPI 已公布的是上面这条普通的 Chat Completions 地址。
+- 不要打开 **Full URL**（完整 URL）模式。那种模式用于非标准完整路径，而且要开本地路由。本卡片使用上面这条普通的 Chat Completions 地址。
 
 ## 适合这条 Chat Completions URL 的应用
 
@@ -39,11 +39,11 @@ AAPI 不是 CC Switch 的内置预设（2026-11-12 对照贡献指南和添加�
 
 在 CC Switch 里给 **Hermes** 添加自定义供应商时，与本仓库的 Hermes 卡片一致：provider 为 `custom`，Base URL 为 `https://aapi.ai/v1`。见 [hermes-agent.zh-CN.md](./hermes-agent.zh-CN.md)。
 
-**Codex**：CC Switch 自定义 Codex 的 `wire_api` 默认是 Responses。AAPI 已公布的是 Chat Completions，不是 Responses。自定义 Codex 卡片时，把上游格式设为 **Chat Completions**，并为 Codex 打开本地路由，这与添加供应商说明对 Chat Completions 上游的要求一致。`base_url` 要让转换后的请求仍然打到 `https://aapi.ai/v1/chat/completions`。
+**Codex**：CC Switch 自定义 Codex 的 `wire_api` 默认是 Responses。本卡片说明的是 Chat Completions 填写。若自定义 Codex 卡片要发 Chat Completions，把上游格式设为 **Chat Completions**，并为 Codex 打开本地路由，这与添加供应商说明对 Chat Completions 上游的要求一致。`base_url` 要让转换后的请求仍然打到 `https://aapi.ai/v1/chat/completions`。
 
 ## 不要这样填
 
-Claude Code 的 `ANTHROPIC_BASE_URL` 走 Anthropic Messages（`/v1/messages`）。本仓库不为 AAPI 公布该协议。不要把 `ANTHROPIC_BASE_URL` 设成 `https://aapi.ai` 或 `https://aapi.ai/v1`。请用上面的 Chat Completions 应用，或见 [claude-code.zh-CN.md](./claude-code.zh-CN.md)。
+Claude Code 的 `ANTHROPIC_BASE_URL` 走 Anthropic Messages（`/v1/messages`）。把它设成 `https://aapi.ai`，不要设成这条 Chat Completions 地址。Claude Code 会自己拼接 `/v1/messages`。见 [claude-code.zh-CN.md](./claude-code.zh-CN.md)。
 
 ## 终端自检
 
